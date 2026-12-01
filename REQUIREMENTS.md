@@ -650,7 +650,7 @@ Right-aligned **Cancel** and **Save** buttons follow. Save is enabled only when 
 
 ### 8.15 Settings
 
-- **Heading:** "Daily Forkcast - v*{version}*". The current version is 2.2.0.
+- **Heading:** "KWS Daily Forkcast - v*{version}*". The current version is 2.2.0.
 - **Form rows**, with min and max side by side for each range:
   1. Minimum / Maximum Daily Calories (kcal)
   2. Minimum / Maximum Daily Protein (grams)
@@ -769,7 +769,7 @@ The application follows **Material Design 3**, as provided by Vuetify's MD3 blue
 
 ### 10.4 Application identity
 
-- The application name is "Daily Forkcast". It replaces the current app's name, "Meal Planner". It is used in the browser tab title and the Settings heading.
+- The application name is "KWS Daily Forkcast". It replaces the current app's name, "Meal Planner". It is used in the browser tab title and the Settings heading.
 - The app has a favicon and an app icon (`public/favicon.ico`, `public/icon.png`).
 
 ---
