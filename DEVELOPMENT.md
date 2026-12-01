@@ -52,6 +52,48 @@ Install the [agent-skills](https://github.com/kensodemann/agent-skills) Cursor p
 
 Project rules in [`.cursor/rules/`](.cursor/rules/) cover meal-planner architecture ([`meal-planner.mdc`](.cursor/rules/meal-planner.mdc)) and the Vitest harness ([`testing.mdc`](.cursor/rules/testing.mdc)); they apply automatically or when editing specs and `PLAN.md`.
 
+### Agent Skills
+
+Agent skills are installed at the project level with the [`skills`](https://skills.sh/) CLI so that every agent working in this repo (Claude Code, Grok Build, etc.) shares the same workflows. The skills currently in use come from [kensodemann/my-skills](https://github.com/kensodemann/my-skills).
+
+#### How it is laid out
+
+- `.agents/skills/<name>/` - the actual skill files (`SKILL.md` plus any references).
+- `.claude/skills/<name>`, `.grok/skills/<name>` - symlinks into `.agents/skills/` so each agent finds the skills where it expects them.
+- `skills-lock.json` - records the source repo, commit, and content hash for each installed skill.
+
+All of these are committed so that a fresh clone has the skills without any extra steps.
+
+#### Installing more skills
+
+1. Create a branch, as with any other change.
+1. Find skills to install:
+   - `npx skills find <keyword>` - search the registry (or browse [skills.sh](https://skills.sh/)).
+   - `npx skills add <owner>/<repo> --list` - list the skills a repository provides without installing anything.
+1. Install them:
+   - `npx skills add <owner>/<repo>` - interactive; prompts for which skills and which agents.
+   - `npx skills add <owner>/<repo> --skill <name> [<name> ...]` - install only specific skills.
+   - `npx skills add <owner>/<repo> --agent claude-code grok` - target specific agents.
+   - Do **not** pass `-g`; that installs at the user level instead of into this project.
+1. Review the changes (`git status`, `git diff`), including the new entries in `skills-lock.json`.
+1. Commit the new `.agents/skills/`, agent symlink directories, and `skills-lock.json` together.
+
+#### Checking for and installing updates
+
+1. Create a branch.
+1. `npx skills list` - show the skills installed in this project.
+1. `npx skills update -p` - pull the latest version of every project skill from its source repository. To update just one or a few: `npx skills update -p <name> [<name> ...]`.
+1. Check what changed:
+   - `git diff --stat` - if nothing under `.agents/skills/` or `skills-lock.json` changed, everything was already up to date.
+   - `git diff .agents/skills/` - read the actual changes to the skill instructions before accepting them.
+1. Commit the updates (e.g. "update agent skills") and open a pull request as usual.
+
+#### Other useful commands
+
+- `npx skills experimental_install` - restore the skills recorded in `skills-lock.json` (useful if the skill directories are deleted or a symlink breaks). Add `--dry-run` to preview.
+- `npx skills remove <name>` - uninstall a skill from the project and all agent directories.
+- `npx skills --help` - full list of commands and options.
+
 ### Components
 
 Vue template files in the `src/components` folder (and sub-folders) are automatically imported.
