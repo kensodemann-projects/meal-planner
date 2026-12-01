@@ -1,0 +1,7 @@
+{
+  "plugins": {
+    "kensodemann-my-skills/my-skills": {
+      "enabled": true
+    }
+  }
+}
